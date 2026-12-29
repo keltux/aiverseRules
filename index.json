@@ -767,6 +767,158 @@
       "version": "1.0.0",
       "min_plugin_api_version": "1.1.0",
       "logo": "https://raw.githubusercontent.com/yhdmgf/aiverse-plugins/main/aiverse.mode-manager/assets/icon.png"
+    },
+    {
+      "id": "mi.design-studio",
+      "name": {
+        "default": "Design Studio",
+        "zh-CN": "设计工作台"
+      },
+      "description": {
+        "default": "Create designs in your AiCode chat, open HTML screens, review and export designs on your phone.",
+        "zh-CN": "在 AiCode 内置浏览器打开手机设计工作台，试用本地网页、点选编辑、对照聊天并导出副本。工作台由本机服务连接，支持手动停止。"
+      },
+      "author": "mi",
+      "repository": "https://github.com/1014411313/spoof-proxy",
+      "logo": "https://raw.githubusercontent.com/1014411313/spoof-proxy/design-studio-v1.0.8/design-studio/icons/design-studio.png",
+      "license": "MIT",
+      "tags": [
+        "ui",
+        "tool",
+        "skill"
+      ],
+      "version": "1.0.10"
+    },
+    {
+      "id": "mo-557.container-space-manager",
+      "name": {
+        "default": "Container Space Manager",
+        "zh-CN": "容器空间管理"
+      },
+      "description": {
+        "default": "Browse the AiCode container filesystem (not workspaces or phone storage), inspect usage, preview files and archives, move empty directories and caches to the trash before permanent deletion, and use AI analysis plus read-only/execute chat.",
+        "zh-CN": "浏览 AiCode 容器文件系统（不含工作区与手机存储），查看占用、预览文件与压缩包；空目录和缓存清理先移入回收站，支持 AI 分析与只读/执行对话。"
+      },
+      "author": "mo-557",
+      "repository": "https://github.com/mo-557520/aicode-container-space-manager",
+      "logo": "https://raw.githubusercontent.com/mo-557520/aicode-container-space-manager/main/src/assets/icon.png",
+      "homepage": "https://github.com/mo-557520/aicode-container-space-manager",
+      "license": "MIT",
+      "tags": [
+        "tool",
+        "ui"
+      ],
+      "version": "1.0.0",
+      "min_plugin_api_version": "1.0.0"
+    },
+    {
+      "id": "kilon.agent-vscreen",
+      "name": {
+        "default": "Agent-VScreen Background Operation",
+        "zh-CN": "Agent-VScreen 后台操作"
+      },
+      "description": {
+        "default": "Operate apps on an invisible background screen (tap, swipe, type, screenshot, watch) without taking over the main screen. Requires the Agent-VScreen app with Shizuku.",
+        "zh-CN": "让 AI 在不可见的后台副屏上打开、查看和操作手机应用（点、滑、输入、截图、盯守），不占用主屏。需安装 Agent-VScreen App 并用 Shizuku 运行服务。"
+      },
+      "author": "kilon",
+      "repository": "https://github.com/wzhen1993/agent-vscreen",
+      "logo": "https://raw.githubusercontent.com/wzhen1993/agent-vscreen/main/icons/icon.png",
+      "homepage": "https://github.com/wzhen1993/agent-vscreen",
+      "license": "MIT",
+      "tags": [
+        "tool",
+        "ui"
+      ],
+      "version": "1.4.1",
+      "min_plugin_api_version": "1.0.0"
+    },
+    {
+      "id": "losting886.toybox",
+      "name": {
+        "default": "ToyBox · B站 Toy 乐园",
+        "zh-CN": "Toy 乐园 · 流光扩展"
+      },
+      "description": {
+        "default": "Bilibili Toy arcade and ShortFlow extension: hot recommendations, weekly picks, categories, search, native in-page Toy sandbox with landscape mode, cover-palette Aurora UI, local saves, official unlock helper, offline packs, and AI tools.",
+        "zh-CN": "B 站 Toy 互动作品乐园，也是流光视频的可扩展库插件：安装后在流光底部自动新增「Toy」导航栏，也可独立使用。内置热门推荐、分类广场、每周必玩与往期、搜索、详情与真实评论、无 iframe 原生 Toy 沙箱运行（横屏旋转、图片同源化、本地持久存档与排行榜桥、桌面 UA 切换）、官方解锁助手（真实状态查询与一键官方互动复检）、公开离线包与 GitHub 开源源码下载、Aurora 极光主题、159 项真实功能与 12 个 AI 工具。尊重创作者规则：不解密受限作品、不伪造三连解锁。"
+      },
+      "author": "losting886",
+      "repository": "https://github.com/losting886/toybox",
+      "logo": "https://raw.githubusercontent.com/losting886/toybox/main/icons/icon.png",
+      "license": "MIT",
+      "tags": [
+        "ui",
+        "tool"
+      ],
+      "version": "1.0.2"
+    },
+    {
+      "id": "qwq416.teamwork",
+      "name": {
+        "default": "Agent Teamwork",
+        "zh-CN": "智能体团队协作"
+      },
+      "description": {
+        "default": "An executable multi-agent workflow with in-process agent group chat, peer-to-peer Q&A messaging, default-on configurable kickoff discussions, user-selected model pools, resilient model routing, serialized versioned checkpoints, permission-checked host tools, resumable state, and streamed progress.",
+        "zh-CN": "可执行的多智能体团队工作流：支持子代理群聊讨论会（默认开启、可手动关闭）、进程内点对点互聊与消息总线、防死循环熔断、用户选择模型池、韧性模型路由、串行化版本检查点、宿主权限工具、断点续跑与实时进度。"
+      },
+      "author": "qwq416",
+      "repository": "https://github.com/QWQ416/aicode-",
+      "license": "MIT",
+      "tags": [
+        "agent",
+        "tool",
+        "skill",
+        "integration"
+      ],
+      "version": "1.7.39",
+      "min_plugin_api_version": "1.10.0"
+    },
+    {
+      "id": "lianghuan2191-hub.qiguang-ui",
+      "name": {
+        "default": "Qiguang Interface Studio",
+        "zh-CN": "栖光 UI 工坊"
+      },
+      "description": {
+        "default": "An AiCode interface studio with offline design references, a curated style atlas, review checklists and optional current-workspace AI analysis of user-selected files and HTTPS references.",
+        "zh-CN": "面向 AiCode 的界面设计工坊：提供离线设计方向、知识检索和风格图鉴，也可读取当前工作区中用户指定的文件、引用单个 HTTPS 网页并发送给工作区 AI。体验审查只生成待人工核对清单。"
+      },
+      "author": "lianghuan2191-hub",
+      "repository": "https://github.com/lianghuan2191-hub/aicode-ui",
+      "logo": "https://raw.githubusercontent.com/lianghuan2191-hub/aicode-ui/main/qiguang-ui-studio/icons/qiguang-ui-256.png",
+      "homepage": "https://github.com/lianghuan2191-hub/aicode-ui",
+      "license": "SEE LICENSE",
+      "tags": [
+        "tool",
+        "skill",
+        "ui"
+      ],
+      "version": "1.4.0",
+      "min_plugin_api_version": "1.0.0"
+    },
+    {
+      "id": "wxichen.artex-ops",
+      "name": {
+        "default": "ARTEX Ops",
+        "zh-CN": "ARTEX 渗透编排"
+      },
+      "description": {
+        "default": "Conversational penetration-testing orchestration for authorized testing. A state layer plus 31 pt_* tools: mission and phase machine, intent queue, asset graph, attack-chain assertions, evidence-gated findings, 64-class coverage matrix, active probes, auth diffing, bypass variants, OAST callbacks and HAR import. State stays on the phone; outbound requests, OOB listener and recording proxy run in the current execution environment (local container or SSH server via a deployed bridge). Authorized testing, CTF and own assets only.",
+        "zh-CN": "对话式渗透测试编排（仅限授权测试）。由状态层与 31 个 pt_* 工具组成：mission 与阶段机、意图队列与多 worker 交接、资产图、攻击链断言、证据门、64 类漏洞覆盖矩阵、确定性主动探针、多身份认证差分、网关绕过、OAST 回连、HAR 流量导入与业务逻辑不变量。同时支持本地容器与 SSH 远程执行环境：状态留在手机端，出站请求、OOB 监听与录制代理通过部署的桥在当前执行环境运行。仅限已书面授权的渗透测试、CTF、靶场与自有资产使用。"
+      },
+      "author": "wxichen",
+      "repository": "https://github.com/wxichen/aicode-plugins",
+      "logo": "https://raw.githubusercontent.com/wxichen/aicode-plugins/main/artex-ops/assets/icon.png",
+      "homepage": "https://github.com/wxichen/aicode-plugins/tree/main/artex-ops",
+      "license": "MIT",
+      "tags": [
+        "tool",
+        "skill"
+      ],
+      "version": "1.0.2",
+      "min_plugin_api_version": "1.0.0"
     }
   ]
 }
