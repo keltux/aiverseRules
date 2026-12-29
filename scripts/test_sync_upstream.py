@@ -83,6 +83,42 @@ class SyncTest(unittest.TestCase):
         self.assertEqual(changed, ["更新 demo.plugin 1.6.0 → 1.6.1"])
         self.assertEqual(index["plugins"][0]["version"], "1.6.1")
 
+    def test_updates_plugin_api_version_at_same_plugin_version(self):
+        local = entry(version="1.0.0")
+        local["min_plugin_api_version"] = "1.0.0"
+        upstream = entry(version="1.0.0")
+        upstream["min_plugin_api_version"] = "1.1.0"
+        index = {"schema_version": 1, "plugins": [local]}
+
+        changed = self.run_sync(index, [upstream])
+
+        self.assertEqual(
+            changed, ["更新 demo.plugin 最低插件接口版本 1.0.0 → 1.1.0"]
+        )
+        self.assertEqual(index["plugins"][0]["min_plugin_api_version"], "1.1.0")
+
+    def test_removes_plugin_api_version_when_upstream_clears_it(self):
+        local = entry(version="1.0.0")
+        local["min_plugin_api_version"] = "1.1.0"
+        index = {"schema_version": 1, "plugins": [local]}
+
+        changed = self.run_sync(index, [entry(version="1.0.0")])
+
+        self.assertEqual(
+            changed, ["更新 demo.plugin 最低插件接口版本 1.1.0 → 未设置"]
+        )
+        self.assertNotIn("min_plugin_api_version", index["plugins"][0])
+
+    def test_does_not_downgrade_api_version_for_older_upstream_plugin(self):
+        local = entry(version="2.0.0")
+        local["min_plugin_api_version"] = "1.1.0"
+        upstream = entry(version="1.0.0")
+        upstream["min_plugin_api_version"] = "1.0.0"
+        index = {"schema_version": 1, "plugins": [local]}
+
+        self.assertEqual(self.run_sync(index, [upstream]), [])
+        self.assertEqual(index["plugins"][0]["min_plugin_api_version"], "1.1.0")
+
     def test_appends_new_plugins_unless_disabled(self):
         index = {"schema_version": 1, "plugins": []}
         self.assertEqual(self.run_sync(index, [entry(version="1.0.0")], add_new=False), [])

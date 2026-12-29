@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """按上游商店索引同步本仓库的 index.json。
 
-规则：同一个插件 ID 只以上游为准，且仅在上游版本更高时更新；本地没有的条目按上游补进来。
+规则：同一个插件 ID 只以上游为准；上游版本更高时整条更新，版本相同时
+`min_plugin_api_version` 不同也会同步该字段。本地没有的条目按上游补进来。
 写入前会下载器对应的安装包读 plugin.json，用包内 id / version / repository 校正条目——
 客户端安装时比对索引与包内仓库，不一致会直接拒绝，索引不能凭上游文本照抄。
 
-只增不删：本地手工下架或改过的条目不会被本脚本移除；同版本但文案不同也不动。
+只增不删：本地手工下架或改过的条目不会被本脚本移除；同版本但其它文案不同也不动。
 """
 
 import argparse
@@ -180,6 +181,22 @@ def build_entry(entry, manifest):
     return adopted
 
 
+def sync_plugin_api_version(current, entry):
+    """同插件版本下，最低插件接口版本以上游为准并写回本地条目。"""
+    local_api = current.get("min_plugin_api_version")
+    upstream_api = entry.get("min_plugin_api_version")
+    if local_api == upstream_api:
+        return None
+    if upstream_api is None:
+        current.pop("min_plugin_api_version", None)
+    else:
+        current["min_plugin_api_version"] = upstream_api
+    return (
+        f"更新 {current['id']} 最低插件接口版本 "
+        f"{local_api or '未设置'} → {upstream_api or '未设置'}"
+    )
+
+
 def sync(index, upstream_plugins, add_new, token, log=print):
     by_id = {plugin["id"]: plugin for plugin in index["plugins"]}
     changed = []
@@ -190,8 +207,14 @@ def sync(index, upstream_plugins, add_new, token, log=print):
         current = by_id.get(plugin_id)
         if current is None and not add_new:
             continue
-        if current is not None and not is_newer(entry.get("version"), current.get("version")):
-            continue
+        if current is not None:
+            upstream_version = entry.get("version")
+            if not is_newer(upstream_version, current.get("version")):
+                if upstream_version == current.get("version"):
+                    message = sync_plugin_api_version(current, entry)
+                    if message:
+                        changed.append(message)
+                continue
         try:
             manifest = fetch_manifest(entry, token)
             adopted = build_entry(entry, manifest)
