@@ -873,7 +873,7 @@
         "integration"
       ],
       "version": "1.7.39",
-      "min_plugin_api_version": "1.0.0"
+      "min_plugin_api_version": "1.10.0"
     },
     {
       "id": "lianghuan2191-hub.qiguang-ui",
