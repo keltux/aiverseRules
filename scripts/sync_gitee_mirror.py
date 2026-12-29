@@ -89,6 +89,14 @@ def gitee_urls():
     return web, auth
 
 
+def gitee_auth_urls():
+    """Gitee 的私人令牌和 OAuth 令牌在 HTTPS Git 里用的用户名不同，两种都试。"""
+    return [
+        f"https://{GITEE_OWNER}:{GITEE_TOKEN}@gitee.com/{GITEE_OWNER}/{GITEE_REPO}.git",
+        f"https://oauth2:{GITEE_TOKEN}@gitee.com/{GITEE_OWNER}/{GITEE_REPO}.git",
+    ]
+
+
 def prepare_gitee_worktree(workdir: Path):
     if workdir.exists():
         shutil.rmtree(workdir)
@@ -277,11 +285,11 @@ def commit_and_push(workdir: Path):
     message = f"sync: 从 GitHub 同步 {short_sha}".strip()
     run_git(["commit", "-m", message], cwd=workdir)
 
-    _, auth = gitee_urls()
     if not GITEE_TOKEN:
         raise RuntimeError("缺少 GITEE_TOKEN，无法推送")
+    last_error = ""
     for attempt in range(3):
-        try:
+        for auth in gitee_auth_urls():
             push = run_git(
                 ["push", auth, f"HEAD:{GITEE_BRANCH}"],
                 cwd=workdir,
@@ -290,12 +298,11 @@ def commit_and_push(workdir: Path):
             if push.returncode == 0:
                 print(f"已推送到 Gitee: {GITEE_OWNER}/{GITEE_REPO} ({GITEE_BRANCH})")
                 return
-            raise RuntimeError(sanitize(push.stderr or push.stdout))
-        except RuntimeError as exc:
-            if attempt == 2:
-                raise
-            print(f"推送失败，尝试第 {attempt + 2} 次: {exc}", file=sys.stderr)
-            run_git(["pull", "--rebase", auth, GITEE_BRANCH], cwd=workdir)
+            last_error = sanitize(push.stderr or push.stdout)
+        if attempt < 2:
+            print(f"推送失败，尝试第 {attempt + 2} 次: {last_error}", file=sys.stderr)
+            run_git(["pull", "--rebase", "origin", GITEE_BRANCH], cwd=workdir)
+    raise RuntimeError(last_error)
 
 
 def main(argv=None):
