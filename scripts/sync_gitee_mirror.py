@@ -34,7 +34,7 @@ REPOSITORY_RE = re.compile(r"^https://github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_
 SAFE_PATH_RE = re.compile(r"^[A-Za-z0-9._-]+$")
 
 GITEE_OWNER = os.environ.get("GITEE_OWNER", "yhdmgf")
-GITEE_REPO = os.environ.get("GITEE_REPO", "aiverseRules")
+GITEE_REPO = os.environ.get("GITEE_REPO", "aiverserules")
 GITEE_BRANCH = os.environ.get("GITEE_BRANCH", "master")
 GITEE_TOKEN = os.environ.get("GITEE_TOKEN", "")
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "")
@@ -62,6 +62,25 @@ def run_git(args, cwd=None, check=True):
             )
         )
     return result
+
+
+def check_gitee_token():
+    """打印令牌对应账号，方便排查 403；不输出令牌本身。"""
+    if not GITEE_TOKEN:
+        print("未设置 GITEE_TOKEN，仅拉取公开仓库；推送会失败", file=sys.stderr)
+        return
+    request = urllib.request.Request(
+        "https://gitee.com/api/v5/user",
+        headers={"Authorization": f"Bearer {GITEE_TOKEN}", "User-Agent": UA},
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            data = json.loads(response.read().decode("utf-8"))
+        print(f"Gitee token 账号: {data.get('login') or data.get('name') or '未知'}")
+    except urllib.error.HTTPError as exc:
+        print(f"Gitee token 校验失败: HTTP {exc.code}", file=sys.stderr)
+    except urllib.error.URLError as exc:
+        print(f"Gitee token 校验失败: {exc.reason}", file=sys.stderr)
 
 
 def gitee_urls():
@@ -291,6 +310,7 @@ def main(argv=None):
     if not index_path.is_file():
         raise RuntimeError(f"找不到索引文件: {index_path}")
 
+    check_gitee_token()
     prepare_gitee_worktree(args.workdir)
     overlay_repository(source, args.workdir)
     errors = sync_packages(index_path, args.workdir)
