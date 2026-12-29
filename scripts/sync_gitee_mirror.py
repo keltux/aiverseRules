@@ -35,7 +35,7 @@ SAFE_PATH_RE = re.compile(r"^[A-Za-z0-9._-]+$")
 
 GITEE_OWNER = os.environ.get("GITEE_OWNER", "yhdmgf")
 GITEE_REPO = os.environ.get("GITEE_REPO", "aiverserules")
-GITEE_BRANCH = os.environ.get("GITEE_BRANCH", "master")
+GITEE_BRANCH = os.environ.get("GITEE_BRANCH", "main")
 GITEE_TOKEN = os.environ.get("GITEE_TOKEN", "")
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "")
 
