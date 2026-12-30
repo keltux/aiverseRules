@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Sync repository and plugin packages to Gitee
+      - name: Sync repository, icons and plugin packages to Gitee
         env:
           GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
           GITEE_BRANCH: main

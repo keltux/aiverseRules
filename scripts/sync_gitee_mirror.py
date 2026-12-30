@@ -3,12 +3,15 @@
 
 Gitee 仓库布局：
   index.json、README、schema、scripts 等仓库文件放在根目录；
-  plugins/<plugin-id>/<version>/<plugin-id>_<version>.zip 存放插件包。
+  plugins/<plugin-id>/<version>/<plugin-id>_<version>.zip 存放插件包；
+  icons/<plugin-id>/<原图标文件名> 存放插件商店图标；
+  data/stats.json 存放从 GitHub data 分支同步的商店榜单。
 
 规则：
-  - 以 GitHub 仓库当前内容覆盖 Gitee 根目录文件，但始终保留 Gitee 上的 plugins/；
+  - 以 GitHub 仓库当前内容覆盖 Gitee 根目录文件，但始终保留 Gitee 上的 plugins/、icons/、data/；
   - 按 index.json 为每个插件补齐当前版本安装包，已有文件直接跳过；
   - 同时支持 package_url 直链插件和 GitHub Release 资产插件；
+  - 同步每个插件索引里的 logo 图标文件；
   - 只新增、不删除，旧版本插件包会一直保留在各自目录中。
 """
 
@@ -29,6 +32,9 @@ from pathlib import Path
 
 UA = "aiverse-gitee-sync"
 MAX_ARCHIVE_BYTES = 16 * 1024 * 1024
+MAX_LOGO_BYTES = 1024 * 1024
+GITHUB_RULES_OWNER = os.environ.get("GITHUB_RULES_OWNER", "yhdmgf")
+GITHUB_RULES_REPO = os.environ.get("GITHUB_RULES_REPO", "aiverserules")
 RETRYABLE_STATUS = {408, 425, 429, 500, 502, 503, 504}
 REPOSITORY_RE = re.compile(r"^https://github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)/?$")
 SAFE_PATH_RE = re.compile(r"^[A-Za-z0-9._-]+$")
@@ -131,7 +137,7 @@ def prepare_gitee_worktree(workdir: Path):
 def overlay_repository(source: Path, workdir: Path):
     """用 GitHub 工作区文件覆盖 Gitee 根目录，保留 plugins/。"""
     for child in workdir.iterdir():
-        if child.name in (".git", "plugins"):
+        if child.name in (".git", "plugins", "icons", "data"):
             continue
         if child.is_dir() and not child.is_symlink():
             shutil.rmtree(child)
@@ -197,15 +203,15 @@ def resolve_package_url(plugin: dict) -> str:
     return release_asset_url(plugin)
 
 
-def download_bytes(url: str) -> bytes:
+def download_bytes(url: str, max_bytes: int = MAX_ARCHIVE_BYTES) -> bytes:
     request = urllib.request.Request(url, headers=github_headers(url))
     last_error = None
     for attempt in range(3):
         try:
             with urllib.request.urlopen(request, timeout=180) as response:
-                data = response.read(MAX_ARCHIVE_BYTES + 1)
-            if len(data) > MAX_ARCHIVE_BYTES:
-                raise RuntimeError("安装包超过 16 MiB")
+                data = response.read(max_bytes + 1)
+            if len(data) > max_bytes:
+                raise RuntimeError(f"文件超过 {max_bytes // 1024} KiB 上限")
             return data
         except urllib.error.HTTPError as exc:
             last_error = exc
@@ -271,6 +277,76 @@ def sync_packages(index_path: Path, workdir: Path):
     return errors
 
 
+def verify_logo(data: bytes, plugin_id: str):
+    if not data:
+        raise RuntimeError(f"{plugin_id} 图标为空")
+    if len(data) > MAX_LOGO_BYTES:
+        raise RuntimeError(f"{plugin_id} 图标超过 1 MiB")
+    is_image = (
+        data.startswith(b"\x89PNG\r\n\x1a\n")
+        or data.startswith(b"\xff\xd8\xff")
+        or data[:6] in (b"GIF87a", b"GIF89a")
+        or (data[:4] == b"RIFF" and data[8:12] == b"WEBP")
+        or data.lstrip().lower().startswith(b"<svg")
+    )
+    if not is_image:
+        raise RuntimeError(f"{plugin_id} 图标不是有效图片")
+
+
+def sync_icons(index_path: Path, workdir: Path):
+    index = json.loads(index_path.read_text(encoding="utf-8"))
+    errors = []
+    downloaded = 0
+    for plugin in index.get("plugins", []):
+        plugin_id = plugin.get("id")
+        logo = plugin.get("logo")
+        if not isinstance(plugin_id, str) or not isinstance(logo, str) or not logo:
+            continue
+        if not SAFE_PATH_RE.fullmatch(plugin_id):
+            errors.append(f"{plugin_id!r}: 插件 ID 含非法路径字符，跳过图标")
+            continue
+        if not logo.startswith("https://"):
+            errors.append(f"{plugin_id}: logo 不是 https 地址，跳过")
+            continue
+        raw_path = urllib.parse.urlparse(logo).path.rstrip("/")
+        file_name = urllib.parse.unquote(raw_path.rsplit("/", 1)[-1])
+        if not file_name or not SAFE_PATH_RE.fullmatch(file_name):
+            errors.append(f"{plugin_id}: 图标文件名非法 {file_name!r}")
+            continue
+        target = workdir / "icons" / plugin_id / file_name
+        try:
+            data = download_bytes(logo, max_bytes=MAX_LOGO_BYTES)
+            verify_logo(data, plugin_id)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+            print(f"已同步图标: icons/{plugin_id}/{file_name} ({len(data)} bytes)")
+            downloaded += 1
+        except Exception as exc:
+            message = f"{plugin_id} 图标下载失败: {exc}"
+            print(f"失败: {message}", file=sys.stderr)
+            errors.append(message)
+    print(f"图标处理完成：同步 {downloaded} 个，失败 {len(errors)} 个")
+    return errors
+
+
+def sync_stats(workdir: Path):
+    url = f"https://raw.githubusercontent.com/{GITHUB_RULES_OWNER}/{GITHUB_RULES_REPO}/data/stats.json"
+    target = workdir / "data" / "stats.json"
+    try:
+        data = download_bytes(url, max_bytes=2 * 1024 * 1024)
+        parsed = json.loads(data.decode("utf-8"))
+        if not isinstance(parsed, dict):
+            raise RuntimeError("stats.json 不是 JSON 对象")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+        print(f"已同步商店榜单: data/stats.json ({len(data)} bytes)")
+        return []
+    except Exception as exc:
+        message = f"商店榜单 stats.json 同步失败: {exc}"
+        print(f"警告: {message}", file=sys.stderr)
+        return [message]
+
+
 def commit_and_push(workdir: Path):
     run_git(["config", "user.name", "yhdmgf"], cwd=workdir)
     run_git(["config", "user.email", "225713231+yhdmgf@users.noreply.github.com"], cwd=workdir)
@@ -321,11 +397,13 @@ def main(argv=None):
     prepare_gitee_worktree(args.workdir)
     overlay_repository(source, args.workdir)
     errors = sync_packages(index_path, args.workdir)
+    errors += sync_icons(index_path, args.workdir)
+    errors += sync_stats(args.workdir)
 
     if not args.no_push:
         commit_and_push(args.workdir)
     if errors:
-        print(f"有 {len(errors)} 个插件包未能同步到 Gitee", file=sys.stderr)
+        print(f"有 {len(errors)} 项内容未能同步到 Gitee", file=sys.stderr)
         return 1
     return 0
 
