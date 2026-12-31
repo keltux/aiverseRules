@@ -1,4 +1,4 @@
-name: Sync liulei92 upstream index
+name: 同步 liulei92 上游索引
 
 on:
   schedule:

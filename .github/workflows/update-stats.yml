@@ -1,4 +1,4 @@
-name: Update plugin stats
+name: 更新插件统计
 
 on:
   schedule:

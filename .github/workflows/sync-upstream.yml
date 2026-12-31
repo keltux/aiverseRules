@@ -1,4 +1,4 @@
-name: Sync upstream index
+name: 同步上游索引
 
 on:
   schedule:

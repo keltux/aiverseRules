@@ -1,4 +1,4 @@
-name: Validate plugin index
+name: 校验插件索引
 
 on:
   push:
