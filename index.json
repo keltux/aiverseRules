@@ -923,6 +923,84 @@
       ],
       "version": "2.1.8",
       "min_plugin_api_version": "1.0.0"
+    },
+    {
+      "id": "liulei92.snow-ridge-themes",
+      "name": {
+        "default": "Snow Ridge Themes",
+        "zh-CN": "雪岭主题包"
+      },
+      "description": {
+        "default": "Three Snow Ridge themes in one pack: Sketch Line, Sketch Solid and Vector Line. Misty blue, pale snow and pine green palette with a quiet alpine background.",
+        "zh-CN": "一个主题包内含雪岭三套主题：手绘线条、手绘实心、矢量线性。雾蓝、雪白与松绿配色，配安静的雪岭背景。"
+      },
+      "author": "liulei92",
+      "repository": "https://github.com/liulei92/aiverse-plugins",
+      "logo": "https://raw.githubusercontent.com/liulei92/aiverse-plugins/main/snow-ridge-themes/icon.png",
+      "license": "MIT",
+      "tags": [
+        "ui"
+      ],
+      "version": "1.0.1"
+    },
+    {
+      "id": "liulei92.clip",
+      "name": {
+        "default": "Clipboard Helper",
+        "zh-CN": "剪贴板助手"
+      },
+      "description": {
+        "default": "Write text to the system clipboard and show a compact copy tip; read clipboard text for context. Includes a minimal config page.",
+        "zh-CN": "把文本写入系统剪贴板并弹出精简提示条；也能读取剪贴板内容喂给模型；附带一个极简配置页。"
+      },
+      "author": "liulei92",
+      "repository": "https://github.com/liulei92/aiverse-plugins",
+      "license": "MIT",
+      "tags": [
+        "tool",
+        "ui"
+      ],
+      "version": "1.0.3"
+    },
+    {
+      "id": "liulei92.dumate-gateway",
+      "name": {
+        "default": "DuMate Gateway",
+        "zh-CN": "百度搭子网关"
+      },
+      "description": {
+        "default": "Self-hosted OpenAI-compatible gateway for Baidu DuMate accounts: cookie login, account pool, daily check-in, points overview. Protocol ported from R227BOUT/magpie-dumate (MIT).",
+        "zh-CN": "把百度搭子（DuMate）账号的个人模型积分接成本地 OpenAI 兼容网关：账号池、每日签到、积分展示。协议移植自 R227BOUT/magpie-dumate（MIT）。"
+      },
+      "author": "liulei92",
+      "repository": "https://github.com/liulei92/aiverse-plugins",
+      "logo": "https://raw.githubusercontent.com/liulei92/aiverse-plugins/main/dumate-gateway/assets/icon.png",
+      "license": "MIT",
+      "tags": [
+        "provider",
+        "tool"
+      ],
+      "version": "1.0.36"
+    },
+    {
+      "id": "liulei92.workbuddy-gateway",
+      "name": {
+        "default": "WorkBuddy 网关",
+        "zh-CN": "WorkBuddy 网关"
+      },
+      "description": {
+        "default": "Expose WorkBuddy (Tencent CodeBuddy / workbuddy.ai) subscription accounts as a local OpenAI-compatible and Anthropic Messages gateway: account pool, token refresh, quota overview, and daily check-in. Protocol ported from the workbuddy package in magpie-community/plugins (MIT).",
+        "zh-CN": "把 WorkBuddy（腾讯 CodeBuddy / workbuddy.ai）订阅账号接成本地 OpenAI 兼容与 Anthropic Messages 网关：账号池、令牌续期、额度查看与每日签到。协议移植自 magpie-community/plugins 的 workbuddy 包（MIT）。"
+      },
+      "author": "liulei92",
+      "repository": "https://github.com/liulei92/aiverse-plugins",
+      "logo": "https://raw.githubusercontent.com/liulei92/aiverse-plugins/main/workbuddy-gateway/icons/icon.png",
+      "license": "MIT",
+      "tags": [
+        "provider",
+        "tool"
+      ],
+      "version": "1.0.15"
     }
   ]
 }
