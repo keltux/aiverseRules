@@ -256,7 +256,7 @@
         "ui",
         "other"
       ],
-      "version": "3.1.1"
+      "version": "3.1.2"
     },
     {
       "id": "aiverse.qq-bot",
@@ -421,7 +421,7 @@
         "integration",
         "tool"
       ],
-      "version": "1.7.1"
+      "version": "1.7.2"
     },
     {
       "id": "jieapi.remote-ports",
@@ -462,7 +462,7 @@
         "tool",
         "integration"
       ],
-      "version": "1.7.1",
+      "version": "1.7.2",
       "min_plugin_api_version": "1.0.0"
     },
     {
@@ -504,7 +504,7 @@
         "ui",
         "tool"
       ],
-      "version": "1.2.1"
+      "version": "1.2.2"
     },
     {
       "id": "local.session-rollover",
@@ -615,7 +615,7 @@
       },
       "description": {
         "default": "By 秋天 (Qiutian). Xingchi gateway with automatic port fallback and encrypted configuration.",
-        "zh-CN": "作者：秋天。星池 Responses 专用网关：Chat 协议转换、客户端请求头档位、并行工具映射、历史折叠、加密配置和请求监控。默认端口19861，端口占用自动顺延并保存；提供商连接地址需在设置中核对。"
+        "zh-CN": "作者：秋天。星池 Responses 专用网关：Chat 协议转换、客户端请求头档位、并行工具映射、历史折叠、模型自动发现与单模型跟随、加密配置和请求监控。默认端口19861，端口占用自动顺延并保存；提供商连接地址需在设置中核对。"
       },
       "author": "qiutian",
       "repository": "https://github.com/chenjing1855/xingchi-relay-plugin",
@@ -626,7 +626,7 @@
         "integration",
         "ui"
       ],
-      "version": "0.1.5"
+      "version": "0.1.6"
     },
     {
       "id": "ds.pojia",
@@ -742,7 +742,7 @@
         "tool",
         "ui"
       ],
-      "version": "1.4.6",
+      "version": "1.4.7",
       "min_plugin_api_version": "1.0.0"
     },
     {
